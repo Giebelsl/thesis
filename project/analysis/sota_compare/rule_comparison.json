@@ -1,0 +1,3821 @@
+{
+    "CVE-2020-25506":{
+        "sota":[
+            [
+                "\"\/system_mgr.cgi?C1=\"",
+                "\"&cmd=cgi_ntp_time\"",
+                "\"&f_ntp_server=|60|\""
+            ],
+            [
+                "\"\/system_mgr.cgi?C1=\"",
+                "\"&cmd=cgi_ntp_time\"",
+                "\"&f_ntp_server=|60|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/cgi-bin\/system_mgr.cgi\"",
+                "\"cmd=cgi_ntp_time\"",
+                "\"c1=on\"",
+                "\"f_ntp_server=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/cgi-bin\/system_mgr.cgi\"",
+                "\"cmd=cgi_ntp_time\"",
+                "\"c1=on\"",
+                "\"f_ntp_server=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/cgi-bin\/system_mgr.cgi\"",
+                "\"cmd=cgi_ntp_time\"",
+                "\"c1=on\"",
+                "\"f_ntp_server=\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2015-4852":{
+        "sota":[
+            [
+                "\"|00 00|\"",
+                "\"|01 65|\"",
+                "\"|ac ed 00|\"",
+                "\"weblogic.rjvm.ClassTableEntry\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/invoker\/\"",
+                "\"servlet\/\"",
+                "\"org.jboss.invocation.MarshalledValue\"",
+                "\"application\/x-java-serialized-object|3b|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - HTTP traffic was matched to multiple CVEs, and this was not the correct one.",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2021-26086":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/s\/\"",
+                "\"|2f 5f 2f 3b 2f|WEB|2d|INF\"",
+                "\"\/(?:web|decorators|seraph-config)\\x2exml$\/R\"",
+                "\"Referer\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/s\/\"",
+                "\"|2f 5f 2f 3b 2f|META|2d|INF|2f|maven|2f|\"",
+                "\"\/com.atlassian.jira\\x2f(?:jira\\x2dwebapp\\x2ddist|atlassian\\x2djira\\x2dwebapp)\\x2fpom\\x2e(?:properties|xml)$\/R\"",
+                "\"Referer\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/_\/|3B|\/meta-inf\/maven\/com.atlassian.jira\/jira-webapp-dist\/pom.properties\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/_\/|3B|\/meta-inf\/maven\/com.atlassian.jira\/jira-webapp-dist\/pom.properties\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/_\/|3B|\/meta-inf\/maven\/com.atlassian.jira\/jira-webapp-dist\/pom.properties\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"Other versions of the exploit were not matched to exploit identifier"
+    },
+    "CVE-2021-41773":{
+        "sota":[
+            [
+                "\"\/^\\\/(?:icons|cgi-bin)\/\"",
+                "\"\/.%2e\/%2e%2e\/%2e%2e\/%2e%2e\/\""
+            ],
+            [
+                "\"\/^\\\/(?:icons|cgi-bin)\/\"",
+                "\"\/.%2e\/.%2e\/.%2e\/.%2e\/\""
+            ],
+            [
+                "\"\/^\\\/(?:icons|cgi-bin)\/\"",
+                "\"\/.%2e\/%2e%2e\/.%2e\/\""
+            ],
+            [
+                "\"Apache\/2.4.49\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"cgi-bin\/\"",
+                "\"..\/\"",
+                "\"\/bin\/sh\""
+            ],
+            [
+                "\"POST\"",
+                "\"cgi-bin\/\"",
+                "\"..\/\"",
+                "\"\/bin\/sh\""
+            ],
+            [
+                "\"POST\"",
+                "\"cgi-bin\/\"",
+                "\"..\/\"",
+                "\"\/bin\/sh\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/bin\/sh\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/bin\/sh\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/bin\/sh\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Only SOTA rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Both rules take benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2018-18809":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/reportresource\/reportresource\/?\"",
+                "\"\/^resource=net\\\/sf\\\/jasperreports\\\/\\.\\..+\/RUi\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/jasperserver-pro\/reportresource\/reportresource\/\"",
+                "\"resource=\"",
+                "\"net\/sf\/jasperreports\/\"",
+                "\"..\/\"",
+                "\"\/js.jdbc.properties\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/jasperserver-pro\/reportresource\/reportresource\/\"",
+                "\"resource=\"",
+                "\"net\/sf\/jasperreports\/\"",
+                "\"..\/\"",
+                "\"\/js.jdbc.properties\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/jasperserver-pro\/reportresource\/reportresource\/\"",
+                "\"resource=\"",
+                "\"net\/sf\/jasperreports\/\"",
+                "\"..\/\"",
+                "\"\/js.jdbc.properties\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2023-39143":{
+        "sota":[
+            [
+                "\"\/custom-report-example\/\"",
+                "\"|2e 2e 5c|\""
+            ],
+            [
+                "\"\/custom-report-example\/\"",
+                "\"|2e 2e 5c 2e 2e 5c 2e 2e 5c|deployment|5c|sharp|5c|icons|5c|home|2d|app|2e|png\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/custom-report-example\/\"",
+                "\"..|5C|\"",
+                "\"|5C|deployment|5C|sharp|5C|icons|5C|home-app.png\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/custom-report-example\/\"",
+                "\"..|5C|\"",
+                "\"|5C|deployment|5C|sharp|5C|icons|5C|home-app.png\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/custom-report-example\/\"",
+                "\"..|5C|\"",
+                "\"|5C|deployment|5C|sharp|5C|icons|5C|home-app.png\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Both rules take benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2018-0296":{
+        "sota":[
+            [
+                "\"+CSCOE+\/files\/file_list.json?path=+CSCOE+\"",
+                "\"..\/\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/+cscou+\/\"",
+                "\"..\"",
+                "\"\/+cscoe+\/files\/file_list.json\"",
+                "\"path=\/sessions\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/+cscou+\/\"",
+                "\"..\"",
+                "\"\/+cscoe+\/files\/file_list.json\"",
+                "\"path=\/sessions\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/+cscou+\/\"",
+                "\"..\"",
+                "\"\/+cscoe+\/files\/file_list.json\"",
+                "\"path=\/sessions\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Neither rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2020-24949":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/infusions\/\"",
+                "\"downloads.php?cat_id=|24 7b|system\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/infusions\/downloads\/downloads.php\"",
+                "\"cat_id=${system(ls)}\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/infusions\/downloads\/downloads.php\"",
+                "\"cat_id=${system(ls)}\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/infusions\/downloads\/downloads.php\"",
+                "\"cat_id=${system(ls)}\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Both rules take benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2017-12615":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\".jsp?view=\"",
+                "\"&os=\"",
+                "\"&address=\""
+            ],
+            [
+                "\"PUT\"",
+                "\".jsp\/\"",
+                "\"\/\\.jsp\\\/[^\\x2f]*$\/i\""
+            ],
+            [
+                "\"PUT\"",
+                "\".jspx\/\"",
+                "\"\/\\.jspx\\\/[^\\x2f]*$\/i\""
+            ],
+            [
+                "\"PUT\"",
+                "\".shtml\/\"",
+                "\"\/\\.shtml\\\/[^\\x2f]*$\/i\""
+            ],
+            [
+                "\"DELETE\"",
+                "\".jsp\/\"",
+                "\"\/\\.jsp\\\/[^\\x2f]*$\/i\""
+            ],
+            [
+                "\"DELETE\"",
+                "\".jspx\/\"",
+                "\"\/\\.jspx\\\/[^\\x2f]*$\/i\""
+            ],
+            [
+                "\"DELETE\"",
+                "\".shtml\/\"",
+                "\"\/\\.shtml\\\/[^\\x2f]*$\/i\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/jkstatus|3B|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/jkstatus|3B|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/jkstatus|3B|\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - HTTP traffic was matched to multiple CVEs, and this was not the correct one.",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2021-26084":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/^(?:curl|wget)\/i\"",
+                "\"\/dk\"",
+                "\"\/^[0-9]{2}$\/R\"",
+                "\"\/^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$\/\"",
+                "\"Referer\""
+            ],
+            [
+                "\"POST\"",
+                "\".action\"",
+                "\"=\"",
+                "\"|5c|u0027\"",
+                "\"|5c|u0022\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage.action\"",
+                "\"spacekey=myproj\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage.action\"",
+                "\"spacekey=myproj\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage.action\"",
+                "\"spacekey=myproj\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage-entervariables.action\"",
+                "\"spacekey=x\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage-entervariables.action\"",
+                "\"spacekey=x\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage-entervariables.action\"",
+                "\"spacekey=x\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Neither rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2015-1427":{
+        "sota":[
+            [
+                "\"|16|\"",
+                "\"|0b|\"",
+                "\"|55 04 08|\"",
+                "\"|06|hacked\"",
+                "\"|01 09 01|\"",
+                "\"|10|hackking@126.com\""
+            ],
+            [
+                "\"POST \/\"",
+                "\"search\"",
+                "\"script_fields\"",
+                "\".class.forName\"",
+                "\"java.lang.Runtime\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/_cat\/indices\"",
+                "\"format=json\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/_cat\/indices\"",
+                "\"format=json\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/_cat\/indices\"",
+                "\"format=json\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2017-5638":{
+        "sota":[
+            [
+                "\"Content-Type|3a 20|%{(#\"",
+                "\"multipart\/form-data\""
+            ],
+            [
+                "\"multipart\/form-data\"",
+                "\"Content-Disposition|3a|\"",
+                "\"filename\"",
+                "\"\/^[^\\r\\n]*filename\\s*=\\s*[^\\x3b\\x3a\\r\\n]*[\\x25\\x24]\\s*\\{[^\\r\\n]{20,}\\}\/mi\""
+            ],
+            [
+                "\"multipart\/form-data\"",
+                "\"{\"",
+                "\"}\""
+            ],
+            [
+                "\"apache\"",
+                "\"ProcessBuilder\"",
+                "\".struts\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username\"",
+                "\"password=test\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username\"",
+                "\"password=test\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username\"",
+                "\"password=test\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/public\/\"",
+                "\"service=\"",
+                "\"home.getconfig\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/public\/\"",
+                "\"service=\"",
+                "\"home.getconfig\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/public\/\"",
+                "\"service=\"",
+                "\"home.getconfig\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2022-22242":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/error.php?\"",
+                "\"|3d 3c|script|3e|alert|28|0|29 3c 2f|script|3e|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/error.php\"",
+                "\"server_name=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/error.php\"",
+                "\"server_name=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/error.php\"",
+                "\"server_name=\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only Auto rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rule is a good rule"
+    },
+    "CVE-2020-25078":{
+        "sota":[
+            [
+                "\"\/config\/getuser?index=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/config\/getuser\"",
+                "\"index=0\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/config\/getuser\"",
+                "\"index=0\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/config\/getuser\"",
+                "\"index=0\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2023-26360":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\".cfc?\"",
+                "\"method=\"",
+                "\"_cfclient=true\"",
+                "\"_variables=\"",
+                "\"_variables\"",
+                "\"_metadata\"",
+                "\"classname\""
+            ],
+            [
+                "\"POST\"",
+                "\".cfc?\"",
+                "\"method=\"",
+                "\"_cfclient=true\"",
+                "\"_variables=\"",
+                "\"cfexecute\"",
+                "\"name\""
+            ],
+            [
+                "\"POST\"",
+                "\".cfc?\"",
+                "\"method=\"",
+                "\"_cfclient=true\"",
+                "\"_variables=\"",
+                "\"cffile\"",
+                "\"action\"",
+                "\"write\""
+            ],
+            [
+                "\"POST\"",
+                "\".cfc?\"",
+                "\"method|3d|\"",
+                "\"_cfclient|3d|true\"",
+                "\"_variables|3d 7b|\""
+            ],
+            [
+                "\"POST\"",
+                "\".cfc?\"",
+                "\"method|3d|\"",
+                "\"_cfclient|3d|true\"",
+                "\"_variables|3d|%7b\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/\/cfide\/wizards\/common\/utils.cfc\"",
+                "\"method=wizardhash\"",
+                "\"inpassword=foo\"",
+                "\"_cfclient=true\"",
+                "\"returnformat=wddx\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/\/cfide\/wizards\/common\/utils.cfc\"",
+                "\"method=wizardhash\"",
+                "\"inpassword=foo\"",
+                "\"_cfclient=true\"",
+                "\"returnformat=wddx\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/\/cfide\/wizards\/common\/utils.cfc\"",
+                "\"method=wizardhash\"",
+                "\"inpassword=foo\"",
+                "\"_cfclient=true\"",
+                "\"returnformat=wddx\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/scripts\"",
+                "\"_cfclient=true\"",
+                "\"inpassword=\"",
+                "\"method=wizardhash\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/scripts\"",
+                "\"_cfclient=true\"",
+                "\"inpassword=\"",
+                "\"method=wizardhash\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/scripts\"",
+                "\"_cfclient=true\"",
+                "\"inpassword=\"",
+                "\"method=wizardhash\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Not all exploit matches were correct",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2018-20062":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/?s=index\/|5c|think|5c|Container\/invokefunction&function=assert&vars[0]=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/?s=index\/|5c|think|5c|app\/invokefunction&function=\"",
+                "\"&vars[0]=\""
+            ],
+            [
+                "\"POST\"",
+                "\".php\"",
+                "\"_method=__construct&filter[]=system&method=get&server[REQUEST_METHOD]\""
+            ],
+            [
+                "\"POST\"",
+                "\".php\"",
+                "\"_method=__construct&filter[]=system&method=get&server[REQUEST_METHOD]\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/?s=index\/|5c|think|5c|Request\/input&filter=\"",
+                "\"&data=1\""
+            ],
+            [
+                "\"POST\"",
+                "\".php\"",
+                "\"_method=__construct&filter[]=assert&method=get&server[REQUEST_METHOD]\""
+            ],
+            [
+                "\"POST\"",
+                "\".php\"",
+                "\"_method=__construct&filter[]=assert&method=get&server[REQUEST_METHOD]\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"function=call_user_func_array\"",
+                "\"vars[1][]=\"",
+                "\"s=\/index\/|5C|think|5C|app\/invokefunction\"",
+                "\"vars[0]=\""
+            ],
+            [
+                "\"GET\"",
+                "\"function=call_user_func_array\"",
+                "\"vars[1][]=\"",
+                "\"s=\/index\/|5C|think|5C|app\/invokefunction\"",
+                "\"vars[0]=\""
+            ],
+            [
+                "\"GET\"",
+                "\"function=call_user_func_array\"",
+                "\"vars[1][]=\"",
+                "\"s=\/index\/|5C|think|5C|app\/invokefunction\"",
+                "\"vars[0]=\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2023-24488":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/oauth\/idp\/logout?post_logout_redirect_uri|3d|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/oauth\/idp\/logout?post_logout_redirect_uri|3d 0d 0a 0d 0a|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/oauth\/idp\/logout?post_logout_redirect_uri|3d|ws|3a 2f 2f|localhost\/\"",
+                "\"|0d 0a 0d 0a|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/oauth\/idp\/logout\"",
+                "\"post_logout_redirect_uri=|0D||0A||0D||0A|<\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/oauth\/idp\/logout\"",
+                "\"post_logout_redirect_uri=|0D||0A||0D||0A|<\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/oauth\/idp\/logout\"",
+                "\"post_logout_redirect_uri=|0D||0A||0D||0A|<\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rule is a good rule"
+    },
+    "CVE-2016-10033":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"<?php\"",
+                "\"|5c 22 20|\"",
+                "\"-X\"",
+                "\".php\"",
+                "\"@\"",
+                "\"multipart\/form-data|3b|\""
+            ],
+            [
+                "\"substr{\"",
+                "\"\/^Host\\x3a[^\\r\\n]+?[\\x28\\x29\\x27\\x22\\x7b\\x7d]\/mi\""
+            ],
+            [
+                "\"action=lostpassword\"",
+                "\"\/^Host\\x3a[^\\r\\n]+?[\\x28\\x29\\x27\\x22\\x7b\\x7d]\/mi\""
+            ],
+            [
+                "\"(\"",
+                "\")\"",
+                "\"\/^[^\\r\\n]+?[\\x28\\x29\\x27\\x22\\x7b\\x7d]\/mi\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/wp-login.php\"",
+                "\"action=lostpassword\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/wp-login.php\"",
+                "\"action=lostpassword\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/wp-login.php\"",
+                "\"action=lostpassword\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Only SOTA rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"Other versions of the exploit were not matched to exploit identifier"
+    },
+    "CVE-2017-5521":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/passwordrecovered.cgi?id=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/passwordrecovered.cgi\"",
+                "\"id=ye2sx\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/passwordrecovered.cgi\"",
+                "\"id=ye2sx\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/passwordrecovered.cgi\"",
+                "\"id=ye2sx\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2021-31250":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/if.cgi?redirect=setting.htm\"",
+                "\"TF_submask=|22 3e 3c|script|3e|alert|28|\"",
+                "\"|29 3c 2f|script|3e|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/dhcp.cgi?redirect=setting.htm\"",
+                "\"TF_hostname=|2f 22 3e 3c|img|20|src|3d 22 23 22 3e|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/ppp.cgi?redirect=setting.htm\"",
+                "\"TF_servicename=|22 3e 3c|script|3e|alert|28|\"",
+                "\"|29 3c 2f|script|3e|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/man.cgi?redirect=setting.htm\"",
+                "\"TF_port=|2f 22 3e 3c|img|20|src|3d 22 23 22 3e|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/if.cgi\"",
+                "\"redirect=setting.htm\"",
+                "\"failure=fail.htm\"",
+                "\"type=ap_tcps_apply\"",
+                "\"tf_ip=443\"",
+                "\"tf_submask=0\"",
+                "\"tf_submask=|22|>\"",
+                "\"radio_ping_block=0\"",
+                "\"max_tcp=3\"",
+                "\"b_apply=apply\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/if.cgi\"",
+                "\"redirect=setting.htm\"",
+                "\"failure=fail.htm\"",
+                "\"type=ap_tcps_apply\"",
+                "\"tf_ip=443\"",
+                "\"tf_submask=0\"",
+                "\"tf_submask=|22|>\"",
+                "\"radio_ping_block=0\"",
+                "\"max_tcp=3\"",
+                "\"b_apply=apply\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/if.cgi\"",
+                "\"redirect=setting.htm\"",
+                "\"failure=fail.htm\"",
+                "\"type=ap_tcps_apply\"",
+                "\"tf_ip=443\"",
+                "\"tf_submask=0\"",
+                "\"tf_submask=|22|>\"",
+                "\"radio_ping_block=0\"",
+                "\"max_tcp=3\"",
+                "\"b_apply=apply\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only Auto rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2021-32305":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/search.php?search=|22 3b|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/search.php?search=|22 3b|\/bin\/bash+wget+http:\/\/\"",
+                "\"\/^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$\/R\"",
+                "\"|3b|+\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/search.php?search=|22 3b|\/bin\/bash+wget+http:\/\/\"",
+                "\"\/^(?:[0-9]{1,3}\\.){3}[0-9]{1,3}$\/R\"",
+                "\"|3b|+\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/search.php\"",
+                "\"search=|22||3B|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/search.php\"",
+                "\"search=|22||3B|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/search.php\"",
+                "\"search=|22||3B|\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rule is a good rule"
+    },
+    "CVE-2018-10562":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"Hello, World\""
+            ],
+            [
+                "\"POST\"",
+                "\"Hello, World\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/gponform\/diag_form\"",
+                "\"images\/\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/gponform\/diag_form\"",
+                "\"images\/\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/gponform\/diag_form\"",
+                "\"images\/\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - SOTA rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2021-42013":{
+        "sota":[
+            [
+                "\"\/.%%32%65\/\"",
+                "\"\/^\\\/(?:icons|cgi-bin)\/\"",
+                "\"\/.%%32%65\/\""
+            ],
+            [
+                "\"\/%%32%65%%32%65\/\"",
+                "\"\/^\\\/(?:icons|cgi-bin)\/\"",
+                "\"\/%%32%65%%32%65\/\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/bin\/sh\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/bin\/sh\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/.%%%2%e\/bin\/sh\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Both rules take benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2023-1389":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\"",
+                "\"|3b|stok=\/locale?form=country\"",
+                "\"operation=write\"",
+                "\"country=|24 28|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/cgi-bin\/luci\/|3B|stok=\/locale\"",
+                "\"operation=write\"",
+                "\"country=\"",
+                "\"form=country\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/cgi-bin\/luci\/|3B|stok=\/locale\"",
+                "\"operation=write\"",
+                "\"country=\"",
+                "\"form=country\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/cgi-bin\/luci\/|3B|stok=\/locale\"",
+                "\"operation=write\"",
+                "\"country=\"",
+                "\"form=country\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/luci\/|3B|stok=\/locale\"",
+                "\"form=country\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/luci\/|3B|stok=\/locale\"",
+                "\"form=country\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cgi-bin\/luci\/|3B|stok=\/locale\"",
+                "\"form=country\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2023-29489":{
+        "sota":[
+            [
+                "\"\/cpanelwebcall\/\"",
+                "\"onerror=|22|\"",
+                "\"Referer|0d 0a|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/cpanelwebcall\/\"",
+                "\"aaaaaaaaaaaa\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/cpanelwebcall\/\"",
+                "\"aaaaaaaaaaaa\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/cpanelwebcall\/\"",
+                "\"aaaaaaaaaaaa\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Neither rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2023-51467":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/xmlrpc\"",
+                "\"\/?\"",
+                "\"USERNAME\"",
+                "\"PASSWORD\"",
+                "\"requirePasswordChange=Y\"",
+                "\"|3c 3f|xml version|3d 22|1.0|22 3f 3e|\"",
+                "\"|3c|methodCall|3e|\"",
+                "\"|3c|serializable xmlns|3d 22|http|3a 2f 2f|ws.apache.org\/xmlrpc\/namespaces\/extensions|22 3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/xmlrpc\"",
+                "\"\/?\"",
+                "\"USERNAME\"",
+                "\"PASSWORD\"",
+                "\"requirePasswordChange=Y\"",
+                "\"|3c 3f|xml version|3d 22|1.0|22 3f 3e|\"",
+                "\"|3c|methodCall|3e|\"",
+                "\"|3c|serializable xmlns|3d 22|http|3a 2f 2f|ws.apache.org\/xmlrpc\/namespaces\/extensions|22 3e|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/webtools\/control\/ping?\"",
+                "\"USERNAME\"",
+                "\"PASSWORD\"",
+                "\"requirePasswordChange=Y\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/ProgramExport\/?\"",
+                "\"USERNAME\"",
+                "\"PASSWORD\"",
+                "\"requirePasswordChange=Y\"",
+                "\"groovyProgram=\"",
+                "\".execute|28 29|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/getJSONuiLabelArray\/?\"",
+                "\"USERNAME\"",
+                "\"PASSWORD\"",
+                "\"requirePasswordChange=Y\"",
+                "\"requiredLabels|3d 7b|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username\"",
+                "\"password=test\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username\"",
+                "\"password=test\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username\"",
+                "\"password=test\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username=\"",
+                "\"password=\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username=\"",
+                "\"password=\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username=\"",
+                "\"password=\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/programexport|3B|\/\"",
+                "\"username\"",
+                "\"password\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/programexport|3B|\/\"",
+                "\"username\"",
+                "\"password\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/programexport|3B|\/\"",
+                "\"username\"",
+                "\"password\"",
+                "\"requirepasswordchange=y\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rule is a good rule"
+    },
+    "CVE-2024-27198":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"jsp|3d|\/app\/rest\/\"",
+                "\"\/^(users|server)\/R\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"jsp|3d|\/app\/rest\/\"",
+                "\"\/^(users|server)\/R\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users|3b|\"",
+                "\".jsp\"",
+                "\"|7b|\"",
+                "\"|22|username|22 3a 20 22|\"",
+                "\"|22 2c 20 22|password|22 3a 20 22|\"",
+                "\"|5b 7b 22|roleId|22 3a 20 22|SYSTEM_ADMIN\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users|3b|\"",
+                "\".jsp\"",
+                "\"|7b|\"",
+                "\"|22|username|22 3a 20 22|\"",
+                "\"|22 2c 20 22|password|22 3a 20 22|\"",
+                "\"|5b 7b 22|roleId|22 3a 20 22|SYSTEM_ADMIN\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users\/id|3a|\"",
+                "\"\/tokens\/\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users\/id|3a|\"",
+                "\"\/tokens\/\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/admin\/diagnostic.jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/admin\/diagnostic.jsp\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/availableRunners\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/availableRunners\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/https\/settings\/\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/https\/settings\/\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/pipeline\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/pipeline\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/oauth\/space\/createBuild.html\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/oauth\/space\/createBuild.html\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/hax\"",
+                "\"jsp=\/app\/rest\/server|3B|.jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/hax\"",
+                "\"jsp=\/app\/rest\/server|3B|.jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/hax\"",
+                "\"jsp=\/app\/rest\/server|3B|.jsp\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Neither rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2018-3810":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/options-general.php?page=smartcode\"",
+                "\"sgcgoogleanalytic=\"",
+                "\"<script\"",
+                "\"savegooglecode\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/wp-admin\/options-general.php\"",
+                "\"page=smartcode\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/wp-admin\/options-general.php\"",
+                "\"page=smartcode\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/wp-admin\/options-general.php\"",
+                "\"page=smartcode\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Neither rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"Other versions of the exploit were not matched to exploit identifier"
+    },
+    "CVE-2023-42793":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/app\/rest\/users\/id|3a|\"",
+                "\"\/tokens\/\"",
+                "\"\/RPC2\""
+            ],
+            [
+                "\"|3c|token|20|name|3d 22|\"",
+                "\"creationTime|3d 22|\"",
+                "\"value|3d 22|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/app\/rest\/users\/id|3A|1\/tokens\/rpc2\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/app\/rest\/users\/id|3A|1\/tokens\/rpc2\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/app\/rest\/users\/id|3A|1\/tokens\/rpc2\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Only SOTA rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only SOTA rule is invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2015-7297":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"option=\"",
+                "\"view=\"",
+                "\"list[select]=\"",
+                "\"\/&list\\[select\\]=[^\\r\\n&]*(?:(?:S(?:HOW (?:C(?:UR(?:DAT|TIM)E|HARACTER SET)|(?:VARI|T)ABLES)|ELECT (?:FROM|USER))|U(?:NION SELEC|PDATE SE)T|DELETE FROM|INSERT INTO)|S(?:HOW.+(?:C(?:HARACTER.+SET|UR(DATE|TIME))|(?:VARI|T)ABLES)|ELECT.+(?:FROM|USER))|U(?:NION.+SELEC|PDATE.+SE)T|DELETE.+FROM|INSERT.+INTO|\\\/\\*.+\\*\\\/)?\/i\"",
+                "\"Referer|0d 0a|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"option=com_contenthistory\"",
+                "\"view=history\"",
+                "\"list[ordering]=\"",
+                "\"item_id=1\"",
+                "\"type_id=1\"",
+                "\"list[select]=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"option=com_contenthistory\"",
+                "\"view=history\"",
+                "\"list[ordering]=\"",
+                "\"item_id=1\"",
+                "\"type_id=1\"",
+                "\"list[select]=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"option=com_contenthistory\"",
+                "\"view=history\"",
+                "\"list[ordering]=\"",
+                "\"item_id=1\"",
+                "\"type_id=1\"",
+                "\"list[select]=\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Only SOTA rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2018-10561":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"?images\/\"",
+                "\"\/(?:\\\/GponForm\\\/diag_FORM\\?images\\\/|\\.html\\?images\\\/)\/i\"",
+                "\"XWebPageName=diag&diag\""
+            ],
+            [
+                "\"POST\"",
+                "\"?images\/\"",
+                "\"\/(?:\\\/GponForm\\\/diag_FORM\\?images\\\/|\\.html\\?images\\\/)\/i\"",
+                "\"XWebPageName=diag&diag\""
+            ],
+            [
+                "\"POST\"",
+                "\"Hello, World\""
+            ],
+            [
+                "\"POST\"",
+                "\"Hello, World\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/gponform\/diag_form\"",
+                "\"images\/\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/gponform\/diag_form\"",
+                "\"images\/\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/gponform\/diag_form\"",
+                "\"images\/\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Only Auto rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Neither rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rules cannot deal with wildly different versions of the same exploit"
+    },
+    "CVE-2017-17215":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/ctrlt\/DeviceUpgrade_1\"",
+                "\"|3c|NewStatusURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewStatusURL|3e|\"",
+                "\"|3c|NewDownloadURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewDownloadURL|3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/ctrlt\/DeviceUpgrade_1\"",
+                "\"|3c|NewStatusURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewStatusURL|3e|\"",
+                "\"|3c|NewDownloadURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewDownloadURL|3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/ctrlt\/DeviceUpgrade_1\"",
+                "\"|3c|NewStatusURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewStatusURL|3e|\"",
+                "\"|3c|NewDownloadURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewDownloadURL|3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/ctrlt\/DeviceUpgrade_1\"",
+                "\"|3c|NewStatusURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewStatusURL|3e|\"",
+                "\"|3c|NewDownloadURL|3e|\"",
+                "\"|24 28|\"",
+                "\"NewDownloadURL|3e|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/board.cgi\"",
+                "\"cmd=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/board.cgi\"",
+                "\"cmd=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/board.cgi\"",
+                "\"cmd=\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - HTTP traffic was matched to multiple CVEs, and this was not the correct one.",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2020-36289":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/secure\/QueryComponentRendererValue!Default.jspa?assignee=user|3a|admin\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/secure\/querycomponentrenderervalue!default.jspa\"",
+                "\"assignee=user|3A|admin\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/secure\/querycomponentrenderervalue!default.jspa\"",
+                "\"assignee=user|3A|admin\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/secure\/querycomponentrenderervalue!default.jspa\"",
+                "\"assignee=user|3A|admin\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rule is a good rule"
+    },
+    "CVE-2019-6340":{
+        "sota":[
+            [
+                "\"?_format=hal_json\"",
+                "\"|22|link|22 3a|\"",
+                "\"|22|options|22 3a|\"",
+                "\"O:24|3a 5c 22|GuzzleHttp|5c 5c|Psr7|5c 5c|FnStream|5c 22|\"",
+                "\"application\/hal+json\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/admin\/index.php\"",
+                "\"lang=en\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/admin\/index.php\"",
+                "\"lang=en\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/admin\/index.php\"",
+                "\"lang=en\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2018-1000861":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScript\"",
+                "\"|40|ASTTest\"",
+                "\"Runtime|2e|getRuntime|28 29 2e|exec|28 22|\"",
+                "\"|22 29 7d 29 0a|\"",
+                "\"Referer\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScript\"",
+                "\"|40|ASTTest\"",
+                "\"Runtime|2e|getRuntime|28 29 2e|exec|28 22|\"",
+                "\"|22 29 7d 29 0a|\"",
+                "\"Referer\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScriptCompile\"",
+                "\"value=|40|GrabConfig\"",
+                "\"|40|GrabResolver|28|\"",
+                "\"|27|http\"",
+                "\"|27 29 0a 40|Grab|28|\"",
+                "\"Referer\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScriptCompile\"",
+                "\"value=|40|GrabConfig\"",
+                "\"|40|GrabResolver|28|\"",
+                "\"|27|http\"",
+                "\"|27 29 0a 40|Grab|28|\"",
+                "\"Referer\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/securityrealm\/user\/admin\/descriptorbyname\/org.jenkinsci.plugins.workflow.cps.cpsflowdefinition\/checkscriptcompile\"",
+                "\"value=@\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityrealm\/user\/admin\/descriptorbyname\/org.jenkinsci.plugins.workflow.cps.cpsflowdefinition\/checkscriptcompile\"",
+                "\"value=@\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityrealm\/user\/admin\/descriptorbyname\/org.jenkinsci.plugins.workflow.cps.cpsflowdefinition\/checkscriptcompile\"",
+                "\"value=@\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out && The auto generated rule filters variable behaviour too agressively"
+    },
+    "CVE-2024-27199":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"jsp|3d|\/app\/rest\/\"",
+                "\"\/^(users|server)\/R\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"jsp|3d|\/app\/rest\/\"",
+                "\"\/^(users|server)\/R\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users|3b|\"",
+                "\".jsp\"",
+                "\"|7b|\"",
+                "\"|22|username|22 3a 20 22|\"",
+                "\"|22 2c 20 22|password|22 3a 20 22|\"",
+                "\"|5b 7b 22|roleId|22 3a 20 22|SYSTEM_ADMIN\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users|3b|\"",
+                "\".jsp\"",
+                "\"|7b|\"",
+                "\"|22|username|22 3a 20 22|\"",
+                "\"|22 2c 20 22|password|22 3a 20 22|\"",
+                "\"|5b 7b 22|roleId|22 3a 20 22|SYSTEM_ADMIN\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users\/id|3a|\"",
+                "\"\/tokens\/\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"POST\"",
+                "\"jsp|3d|\/app\/rest\/users\/id|3a|\"",
+                "\"\/tokens\/\"",
+                "\"|3b|\"",
+                "\".jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/admin\/diagnostic.jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/admin\/diagnostic.jsp\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/availableRunners\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/availableRunners\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/https\/settings\/\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/https\/settings\/\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/pipeline\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/pipeline\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/oauth\/space\/createBuild.html\""
+            ],
+            [
+                "\"\/^(GE|POS)T$\/\"",
+                "\"\/^\\x2f(res|update|\\x2ewell-known\\x2facme-challenge)\\x2f\/\"",
+                "\"|2e 2e|\"",
+                "\"\/app\/oauth\/space\/createBuild.html\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/hax\"",
+                "\"jsp=\/app\/rest\/server|3B|.jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/hax\"",
+                "\"jsp=\/app\/rest\/server|3B|.jsp\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/hax\"",
+                "\"jsp=\/app\/rest\/server|3B|.jsp\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Neither rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2023-49070":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/xmlrpc\"",
+                "\"\/?\"",
+                "\"USERNAME\"",
+                "\"PASSWORD\"",
+                "\"requirePasswordChange=Y\"",
+                "\"|3c 3f|xml version|3d 22|1.0|22 3f 3e|\"",
+                "\"|3c|methodCall|3e|\"",
+                "\"|3c|serializable xmlns|3d 22|http|3a 2f 2f|ws.apache.org\/xmlrpc\/namespaces\/extensions|22 3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/xmlrpc\"",
+                "\"\/?\"",
+                "\"USERNAME\"",
+                "\"PASSWORD\"",
+                "\"requirePasswordChange=Y\"",
+                "\"|3c 3f|xml version|3d 22|1.0|22 3f 3e|\"",
+                "\"|3c|methodCall|3e|\"",
+                "\"|3c|serializable xmlns|3d 22|http|3a 2f 2f|ws.apache.org\/xmlrpc\/namespaces\/extensions|22 3e|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username=\"",
+                "\"password=\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username=\"",
+                "\"password=\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"GET\"",
+                "\"webtools\/control\/ping\"",
+                "\"username=\"",
+                "\"password=\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/programexport|3B|\/\"",
+                "\"username\"",
+                "\"password\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/programexport|3B|\/\"",
+                "\"username\"",
+                "\"password\"",
+                "\"requirepasswordchange=y\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webtools\/control\/programexport|3B|\/\"",
+                "\"username\"",
+                "\"password\"",
+                "\"requirepasswordchange=y\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2019-12780":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/upnp\/control\/basicevent1\"",
+                "\"SOAPAction|3a 20|\"",
+                "\"urn|3a|Belkin|3a|service|3a|basicevent|3a|1|23|SetSmartDevInfo\"",
+                "\"|3c|SmartDevURL|3e 60|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/upnp\/control\/basicevent1\"",
+                "\"SOAPAction|3a 20|\"",
+                "\"urn|3a|Belkin|3a|service|3a|basicevent|3a|1|23|SetSmartDevInfo\"",
+                "\"|3c|SmartDevURL|3e 60|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/upnp\/control\/hag\"",
+                "\"SOAPAction|3a 20|\"",
+                "\"urn|3a|schemas-micasaverde-org|3a|service|3a|HomeAutomationGateway|3a|1|23|RunLua\"",
+                "\"|3c|Code|3e|os|2e|execute|28 60|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/upnp\/control\/hag\"",
+                "\"SOAPAction|3a 20|\"",
+                "\"urn|3a|schemas-micasaverde-org|3a|service|3a|HomeAutomationGateway|3a|1|23|RunLua\"",
+                "\"|3c|Code|3e|os|2e|execute|28 60|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/upnp\/control\/basicevent1\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/upnp\/control\/basicevent1\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/upnp\/control\/basicevent1\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2018-1273":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/users\"",
+                "\"username[#this.getClass().forName(|22|java.lang.Runtime|22|).getRuntime().exec(\"",
+                "\"&password=\"",
+                "\"&repeatedPassword=\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/users\"",
+                "\"username[#this.getClass().forName(|22|java.lang.Runtime|22|).getRuntime().exec(\"",
+                "\"&password=\"",
+                "\"&repeatedPassword=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/users\"",
+                "\"page=\"",
+                "\"size=5\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/users\"",
+                "\"page=\"",
+                "\"size=5\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/users\"",
+                "\"page=\"",
+                "\"size=5\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2021-36260":{
+        "sota":[
+            [
+                "\"PUT\"",
+                "\"\/SDK\/webLanguage\"",
+                "\"|3c|language|3e|\"",
+                "\"\/(?:[\\x60\\x3b\\x7c]|%60|%3b|%7c|%26|(?:[\\x3c\\x3e\\x24]|%3c|%3e|%24)(?:\\x28|%28))\/R\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/general\/index\/uploadfile.php\"",
+                "\"m=uploadpicture\"",
+                "\"uploadtype=eoffice_logo\"",
+                "\"userid\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/general\/index\/uploadfile.php\"",
+                "\"m=uploadpicture\"",
+                "\"uploadtype=eoffice_logo\"",
+                "\"userid\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/general\/index\/uploadfile.php\"",
+                "\"m=uploadpicture\"",
+                "\"uploadtype=eoffice_logo\"",
+                "\"userid\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2020-10148":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/SWNetPerfMon.db.i18n.ashx?\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/web.config.i18n.ashx?\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"v=abcde\"",
+                "\"l=abcde\""
+            ],
+            [
+                "\"GET\"",
+                "\"v=abcde\"",
+                "\"l=abcde\""
+            ],
+            [
+                "\"GET\"",
+                "\"v=abcde\"",
+                "\"l=abcde\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rules cannot deal with wildly different versions of the same exploit"
+    },
+    "CVE-2022-22947":{
+        "sota":[
+            [
+                "\"POST \/actuator\/gateway\/routes\/\"",
+                "\"|22|filters|22 3a|\"",
+                "\"|22 23 7b|\""
+            ],
+            [
+                "\"POST \/actuator\/gateway\/refresh\"",
+                "\"|22|filters|22 3a|\"",
+                "\"|22 23 7b|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/actuator\/|3B|env\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/actuator\/|3B|env\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/actuator\/|3B|env\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2023-4115":{
+        "sota":[
+            [
+                "\"ESMTP Exim|20|\""
+            ],
+            [
+                "\"auth|20|\"",
+                "\"\/^(?:(?:[^A\\r\\n]+[A])(?:[^A\\r\\n]+[A])){2,}\/R\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"controller=pjfront\"",
+                "\"action=pjactionservices\"",
+                "\"locale=1\"",
+                "\"index=|22|>\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"controller=pjfront\"",
+                "\"action=pjactionservices\"",
+                "\"locale=1\"",
+                "\"index=|22|>\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"controller=pjfront\"",
+                "\"action=pjactionservices\"",
+                "\"locale=1\"",
+                "\"index=|22|>\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - SOTA rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2022-44877":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/login\/index.php?login|3d 24|\"",
+                "\"cwpsrv-\"",
+                "\"username=\"",
+                "\"&password=\"",
+                "\"&commit=Login\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/login\/index.php\"",
+                "\"login=$(\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/login\/index.php\"",
+                "\"login=$(\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/login\/index.php\"",
+                "\"login=$(\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Only SOTA rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2021-44228":{
+        "sota":[
+            [
+                "\".bingsearchlib.com\""
+            ],
+            [
+                "\"|30 81|\"",
+                "\"|02 01|\"",
+                "\"|64|\"",
+                "\"|04|\"",
+                "\"|04 0d|javaClassName\"",
+                "\"|04|\"",
+                "\"|04 0c|javaCodeBase\"",
+                "\"|04|\"",
+                "\"|04 0b|objectClass\"",
+                "\"|04|\"",
+                "\"|04 0b|javaFactory\""
+            ],
+            [
+                "\".rce.ee\""
+            ],
+            [
+                "\"|30|\"",
+                "\"|04 0d|javaClassName\"",
+                "\"|04|\"",
+                "\"|04 12|javaSerializedData\"",
+                "\"|ac ed|\"",
+                "\"|2e|exec\"",
+                "\"FromCharCode\""
+            ],
+            [
+                "\".log4j.binaryedge.io\""
+            ],
+            [
+                "\".log4shell.huntress.com\""
+            ],
+            [
+                "\".kryptoslogic-cve-2021-44228.com\""
+            ],
+            [
+                "\".ceye.io\""
+            ],
+            [
+                "\".oob.li\""
+            ],
+            [
+                "\".pwn.af\""
+            ],
+            [
+                "\".notburpcollaborator.net\""
+            ],
+            [
+                "\".scannermcscanface-edgescan.com\""
+            ],
+            [
+                "\".service.exfil.site\""
+            ],
+            [
+                "\".scanworld.net\""
+            ],
+            [
+                "\".log.exposedbotnets.ru\""
+            ],
+            [
+                "\".l4j.\"",
+                "\".canarytokens.com\""
+            ],
+            [
+                "\"log4j.leakix.net\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldap|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|rmi|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldap|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|rmi|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|rmi|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldap|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|dns|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|dns|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|dns|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldaps|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldaps|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldaps|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|iiop|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|iiop|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"|24 7b|env|3a|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"|24 7b|env|3a|AWS_ACCESS_KEY_ID\""
+            ],
+            [
+                "\"%7bjndi%3a\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%24)(lower|upper)(\\x3a|%3a)(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"%7bjndi%3a\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"%7b\"",
+                "\"\/^(j|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)j(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-j(\\x7d|%7d))(n|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)n(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-n(\\x7d|%7d))\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%7b)(lower|upper)\\x3a(d|n|m)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"%7b\"",
+                "\"\/^(j|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)j(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-j(\\x7d|%7d))(n|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)n(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-n(\\x7d|%7d))\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(d|n|m)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b 24 7b|lower|3a 24 7b|lower|3a|jndi\""
+            ],
+            [
+                "\"|24 7b 24 7b|lower|3a 24 7b|lower|3a|jndi\""
+            ],
+            [
+                "\"|24 7b 24 7b|upper|3a 24 7b|upper|3a|jndi\""
+            ],
+            [
+                "\"|24 7b 24 7b|upper|3a 24 7b|upper|3a|jndi\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nis|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nis|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nds|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nds|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|corba|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|corba|3a|\""
+            ],
+            [
+                "\"|24 7b|base64|3a|JHtqbmRp\""
+            ],
+            [
+                "\"|24 7b|base64|3a|JHtqbmRp\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|dns|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|dns|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldaps|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldaps|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b 24 7b|env|3a|NaN|3a|-j|7d|ndi|24 7b|env|3a|NaN|3a|\"",
+                "\"|24 7b|env|3a|NaN|3a|-l|7d|dap|24|\""
+            ],
+            [
+                "\"|24 7b|base64|3a|JHtqbmRp\""
+            ],
+            [
+                "\"|24 7b|base64|3a|JHtqbmRp\""
+            ],
+            [
+                "\"%7bjndi%3a\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%24)(lower|upper)(\\x3a|%3a)(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"%7bjndi%3a\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|iiop|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|iiop|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|corba|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|corba|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nds|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nds|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nis|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|nis|3a|\""
+            ],
+            [
+                "\"|24 7b 24 7b|upper|3a 24 7b|upper|3a|jndi\""
+            ],
+            [
+                "\"|24 7b 24 7b|upper|3a 24 7b|upper|3a|jndi\""
+            ],
+            [
+                "\"|24 7b 24 7b|lower|3a 24 7b|lower|3a|jndi\""
+            ],
+            [
+                "\"|24 7b 24 7b|lower|3a 24 7b|lower|3a|jndi\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d|\\x24\\x7b\\x3a\\x3a\\-(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"\/^(l|r|d|\\x24\\x7b(lower|upper)\\x3a(l|r|d)\\x7d)(d|n|m|\\x24\\x7b(lower|upper)\\x3a(d|n|m)\\x7d)(a|i|s|\\x24\\x7b(lower|upper)\\x3a(a|i|s)\\x7d)(p|\\x24\\x7b(lower|upper)\\x3a(p)\\x7d)\/Ri\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"%7b\"",
+                "\"\/^(j|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)j(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-j(\\x7d|%7d))(n|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)n(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-n(\\x7d|%7d))\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%7b)(lower|upper)\\x3a(d|n|m)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"%7b\"",
+                "\"\/^(j|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)j(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-j(\\x7d|%7d))(n|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)n(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-n(\\x7d|%7d))\/Ri\"",
+                "\"|3a|\"",
+                "\"\/^(l|r|d|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(l|r|d)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(l|r|d)(\\x7d|%7d))(d|n|m|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(d|n|m)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(d|n|m)(\\x7d|%7d))(a|i|s|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)(a|i|s)(\\x7d|%7d)|(\\x24|%24)(\\x7b|%7b)(\\x3a|%3a){1,2}\\-(a|i|s)(\\x7d|%7d))(p|(\\x24|%24)(\\x7b|%7b)(lower|upper)(\\x3a|%3a)p(\\x7d|%7d))\/Ri\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"|24 7b|env|3a|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"\/^(j|\\x24\\x7b(lower|upper)\\x3aj\\x7d|\\x24\\x7b\\x3a\\x3a\\-j\\x7d)(n|\\x24\\x7b(lower|upper)\\x3an\\x7d|\\x24\\x7b\\x3a\\x3a\\-n\\x7d)\/Ri\"",
+                "\"|3a|\"",
+                "\"|24 7b|env|3a|AWS_ACCESS_KEY_ID\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"|24 7b 3a 3a|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"|24 7b 3a 3a|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"|24 7b 3a 3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|rmi|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldap|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|rmi|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldap|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|rmi|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|dns|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldaps|3a 2f 2f|\""
+            ],
+            [
+                "\"GET\"",
+                "\"|28 27 24 7b 24 7b|env|3a|\"",
+                "\"|3a 2d|j|7d|ndi|24 7b|env|3a|\"",
+                "\"|2f|TomcatBypass|2f|Command|2f|Base64|2f|\""
+            ],
+            [
+                "\"GET\"",
+                "\"|28 27 24 7b 24 7b|env|3a|\"",
+                "\"|3a 2d|j|7d|ndi|24 7b|env|3a|\"",
+                "\"|2f|TomcatBypass|2f|Command|2f|Base64|2f|\""
+            ],
+            [
+                "\"|24 7b|\"",
+                "\"|24 7b 3a 3a|\""
+            ],
+            [
+                "\"|2f 24 7b 24 7b|\"",
+                "\"|3a 2d|j|7d 24 7b|\"",
+                "\"|3a 2d|n|7d 24 7b|\"",
+                "\"|3a 2d|d|7d 24 7b|\"",
+                "\"|3a 2d|i|7d 24 7b|\"",
+                "\"|3a 2d 3a 7d 24 7b|\""
+            ],
+            [
+                "\"|2f 24 7b 24 7b|\"",
+                "\"|3a 2d|j|7d 24 7b|\"",
+                "\"|3a 2d|n|7d 24 7b|\"",
+                "\"|3a 2d|d|7d 24 7b|\"",
+                "\"|3a 2d|i|7d 24 7b|\"",
+                "\"|3a 2d 3a 7d 24 7b|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|ldap|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|upper|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|upper|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|lower|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|lower|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|3a 2f 2f|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|upper|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|upper|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|lower|3a|\""
+            ],
+            [
+                "\"|24 7b|jndi|3a|\"",
+                "\"|24 7b|lower|3a|\""
+            ],
+            [
+                "\"|24 7b|lower|3a|j\"",
+                "\"n\"",
+                "\"d\"",
+                "\"i\""
+            ],
+            [
+                "\"|24 7b|lower|3a|j\"",
+                "\"n\"",
+                "\"d\"",
+                "\"i\""
+            ],
+            [
+                "\"|24 7b|upper|3a|j\"",
+                "\"n\"",
+                "\"d\"",
+                "\"i\""
+            ],
+            [
+                "\"|24 7b|upper|3a|j\"",
+                "\"n\"",
+                "\"d\"",
+                "\"i\""
+            ],
+            [
+                "\"|30|\"",
+                "\"|04 0d|javaClassName\"",
+                "\"|04 12|javaSerializedData\"",
+                "\"|ac ed|\""
+            ],
+            [
+                "\".dns.cyberwar.nl\""
+            ],
+            [
+                "\"${jndi:ldap:\/\/\""
+            ],
+            [
+                "\"${jndi:\"",
+                "\"\/\\$\\{jndi\\:(rmi|ldaps|dns)\\:\/\""
+            ],
+            [
+                "\"${jndi:\"",
+                "\"ldap:\/\/\""
+            ],
+            [
+                "\"%7bjndi:\""
+            ],
+            [
+                "\"${\"",
+                "\"}\""
+            ],
+            [
+                "\"${\"",
+                "\"}\""
+            ],
+            [
+                "\"${\"",
+                "\"}\""
+            ],
+            [
+                "\"${\"",
+                "\"}\""
+            ],
+            [
+                "\"${\"",
+                "\"}\""
+            ],
+            [
+                "\"|02 01 03 04 00 80 00|\""
+            ],
+            [
+                "\"JRMI\""
+            ],
+            [
+                "\"|CA FE BA BE 00 00 00|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/solr\/admin\/cores\"",
+                "\"action=status\"",
+                "\"wt=json\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/solr\/admin\/cores\"",
+                "\"action=status\"",
+                "\"wt=json\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/solr\/admin\/cores\"",
+                "\"action=status\"",
+                "\"wt=json\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2015-3337":{
+        "sota":[
+            [
+                "\"\/_plugin\/\"",
+                "\"\/(?:%2(?:52e(?:%2(?:52e(?:%(?:(?:25)?2|c0%a)f|\\\/)|e(?:%(?:(?:25)?2|c0%a)f|\\\/))|\\.(?:%(?:(?:25)?2|c0%a)f|\\\/))|e(?:%2(?:52e(?:%(?:(?:25)?2|c0%a)f|\\\/)|e(?:%(?:(?:25)?2|c0%a)f|\\\/))|\\.(?:%(?:(?:25)?2|c0%a)f|\\\/)))|\\.(?:%2(?:52e(?:%(?:(?:25)?2|c0%a)f|\\\/)|e(?:%(?:(?:25)?2|c0%a)f|\\\/))|\\.(?:%(?:(?:25)?2|c0%a)f|\\\/)))\/Ri\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/_plugin\/head\/\"",
+                "\"..|5C|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/_plugin\/head\/\"",
+                "\"..|5C|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/_plugin\/head\/\"",
+                "\"..|5C|\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Both rules take benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2019-1003000":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScript\"",
+                "\"|40|ASTTest\"",
+                "\"Runtime|2e|getRuntime|28 29 2e|exec|28 22|\"",
+                "\"|22 29 7d 29 0a|\"",
+                "\"Referer\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScript\"",
+                "\"|40|ASTTest\"",
+                "\"Runtime|2e|getRuntime|28 29 2e|exec|28 22|\"",
+                "\"|22 29 7d 29 0a|\"",
+                "\"Referer\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScriptCompile\"",
+                "\"value=|40|GrabConfig\"",
+                "\"|40|GrabResolver|28|\"",
+                "\"|27|http\"",
+                "\"|27 29 0a 40|Grab|28|\"",
+                "\"Referer\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityRealm\/user\/\"",
+                "\"descriptorByName\/\"",
+                "\"checkScriptCompile\"",
+                "\"value=|40|GrabConfig\"",
+                "\"|40|GrabResolver|28|\"",
+                "\"|27|http\"",
+                "\"|27 29 0a 40|Grab|28|\"",
+                "\"Referer\""
+            ],
+            [
+                "\"POST\"",
+                "\"config.xml\"",
+                "\"|3c|script|3e 0a|\"",
+                "\"import|20|org|2e|buildobjects|2e|process|2e|ProcBuilder\"",
+                "\"|40|Grab|28 27|org|2e|buildobjects|3a|jproc|3a|\"",
+                "\"|27 29 0a|\"",
+                "\"print|20|new|20|ProcBuilder|28 22 2f|\"",
+                "\"|22 29 2e|run|28 29|\"",
+                "\"|2e|getOutputString|28|\"",
+                "\"|3c 2f|script|3e|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/search\/index\"",
+                "\"q=|22|>\"",
+                "\"ridxm\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/search\/index\"",
+                "\"q=|22|>\"",
+                "\"ridxm\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/search\/index\"",
+                "\"q=|22|>\"",
+                "\"ridxm\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityrealm\/user\/admin\/search\/index\"",
+                "\"q=a\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityrealm\/user\/admin\/search\/index\"",
+                "\"q=a\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/securityrealm\/user\/admin\/search\/index\"",
+                "\"q=a\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2023-36845":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/webauth_operation.php\"",
+                "\"PHPRC=|2f|var|2f|tmp|2f|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/webauth_operation.php\"",
+                "\"PHPRC=|2f|var|2f|tmp|2f|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webauth_operation.php\"",
+                "\"|0d 0a|Content|2d|Disposition|3a 20|form|2d|data|3b 20|name|3d 22|PHPRC|22 0d 0a 0d 0a 2f|var|2f|tmp|2f|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webauth_operation.php\"",
+                "\"|0d 0a|Content|2d|Disposition|3a 20|form|2d|data|3b 20|name|3d 22|PHPRC|22 0d 0a 0d 0a 2f|var|2f|tmp|2f|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"phprc=\/dev\/fd\/0\""
+            ],
+            [
+                "\"POST\"",
+                "\"phprc=\/dev\/fd\/0\""
+            ],
+            [
+                "\"POST\"",
+                "\"phprc=\/dev\/fd\/0\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - SOTA rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2017-8917":{
+        "sota":[
+            [
+                "\".php?\"",
+                "\"option=\"",
+                "\"view=\"",
+                "\"layout=\"",
+                "\"&list[fullordering]=\"",
+                "\"\/&list\\[fullordering\\]=(?:[a-zA-Z0-9])*[\\x22\\x27\\x28]\/i\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"option=com_fields\"",
+                "\"view=fields\"",
+                "\"layout=modal\"",
+                "\"list[fullordering]=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"option=com_fields\"",
+                "\"view=fields\"",
+                "\"layout=modal\"",
+                "\"list[fullordering]=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/index.php\"",
+                "\"option=com_fields\"",
+                "\"view=fields\"",
+                "\"layout=modal\"",
+                "\"list[fullordering]=\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2021-26812":{
+        "sota":[
+            [
+                "\"\/mod\/jitsi\/sessionpriv.php?avatar=\"",
+                "\"&nom=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/mod\/jitsi\/sessionpriv.php\"",
+                "\"avatar=\"",
+                "\"nom=test_user')|3B|\"",
+                "\"|3B|\/\/\"",
+                "\"ses=test_user\"",
+                "\"t=1\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/mod\/jitsi\/sessionpriv.php\"",
+                "\"avatar=\"",
+                "\"nom=test_user')|3B|\"",
+                "\"|3B|\/\/\"",
+                "\"ses=test_user\"",
+                "\"t=1\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/mod\/jitsi\/sessionpriv.php\"",
+                "\"avatar=\"",
+                "\"nom=test_user')|3B|\"",
+                "\"|3B|\/\/\"",
+                "\"ses=test_user\"",
+                "\"t=1\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2023-32243":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"admin-ajax.php\"",
+                "\"action\"",
+                "\"login_or_register_user\"",
+                "\"eael-resetpassword-submit\"",
+                "\"true\"",
+                "\"page_id\"",
+                "\"widget_id\"",
+                "\"eael-resetpassword-nonce\"",
+                "\"eael-pass1\"",
+                "\"eael-pass2\"",
+                "\"rp_login\""
+            ],
+            [
+                "\"success|22 3a|true\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"rest_route=\/wp\/v2\/users\""
+            ],
+            [
+                "\"GET\"",
+                "\"rest_route=\/wp\/v2\/users\""
+            ],
+            [
+                "\"GET\"",
+                "\"rest_route=\/wp\/v2\/users\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - SOTA and Auto both consider a different version of the exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2018-9995":{
+        "sota":[
+            [
+                "\"GET\"",
+                "\"\/device.rsp?opt=user&cmd=list\"",
+                "\"uid=admin\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/device.rsp\"",
+                "\"opt=user\"",
+                "\"cmd=list\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/device.rsp\"",
+                "\"opt=user\"",
+                "\"cmd=list\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/device.rsp\"",
+                "\"opt=user\"",
+                "\"cmd=list\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2023-36844":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/webauth_operation.php\"",
+                "\"rs=do_upload\"",
+                "\"rsargs\"",
+                "\"fileName\"",
+                "\"fileData\"",
+                "\"csize\""
+            ],
+            [
+                "\"200\"",
+                "\"|22|converted_fileName|22|\"",
+                "\"0|3a 20|\"",
+                "\"|22|original_fileName|22|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/webauth_operation.php\"",
+                "\"PHPRC=|2f|var|2f|tmp|2f|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/webauth_operation.php\"",
+                "\"PHPRC=|2f|var|2f|tmp|2f|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webauth_operation.php\"",
+                "\"|0d 0a|Content|2d|Disposition|3a 20|form|2d|data|3b 20|name|3d 22|PHPRC|22 0d 0a 0d 0a 2f|var|2f|tmp|2f|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webauth_operation.php\"",
+                "\"|0d 0a|Content|2d|Disposition|3a 20|form|2d|data|3b 20|name|3d 22|PHPRC|22 0d 0a 0d 0a 2f|var|2f|tmp|2f|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"phprc=\/dev\/fd\/0\""
+            ],
+            [
+                "\"POST\"",
+                "\"phprc=\/dev\/fd\/0\""
+            ],
+            [
+                "\"POST\"",
+                "\"phprc=\/dev\/fd\/0\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - HTTP traffic was matched to multiple CVEs, and this was not the correct one.",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2023-20273":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/webui\/rest\/softwareMgmt\/installAdd\"",
+                "\"Auth=\"",
+                "\"|0d 0a|X-Csrf-Token|0d 0a|\"",
+                "\"|22|ipaddress|22|\"",
+                "\"|22|\"",
+                "\"|3a|\"",
+                "\"|3a|\"",
+                "\"|3a|\"",
+                "\"\/^.{0,5}(?:[\\x60\\x3b\\x7c\\x26]|%60|%3b|%7c|%26|(?:[\\x3c\\x3e\\x24]|%3c|%3e|%24)(?:\\x28|%28))\/R\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/webui_wsma_http\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webui_wsma_http\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webui_wsma_http\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - HTTP traffic was matched to multiple CVEs, and this was not the correct one.",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2019-3396":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/rest\/tinymce\/1\/macro\/preview\"",
+                "\"|22|contentId|22|\"",
+                "\"|22|_template|22 3a|\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage.action\"",
+                "\"spacekey=myproj\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage.action\"",
+                "\"spacekey=myproj\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/pages\/createpage.action\"",
+                "\"spacekey=myproj\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - HTTP traffic was matched to multiple CVEs, and this was not the correct one.",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2021-27561":{
+        "sota":[
+            [
+                "\"\/premise\/front\/getPingData?url=http|3a 2f 2f|0.0.0.0|3a|9600\/sm\/api\/v1\/firewall\/zone\/services?zone=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/premise\/front\/getpingdata\"",
+                "\"url=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/premise\/front\/getpingdata\"",
+                "\"url=\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/premise\/front\/getpingdata\"",
+                "\"url=\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The auto generated rule filters variable behaviour too agressively"
+    },
+    "CVE-2019-18935":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/Telerik.Web.UI.WebResource.axd\"",
+                "\"type=rau\"",
+                "\"rauPostData\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/Telerik.Web.UI.WebResource.axd?dp=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/wp-content\/plugins\/cherry-plugin\/admin\/import-export\/download-content.php\"",
+                "\"file=\"",
+                "\"..\/\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/wp-content\/plugins\/cherry-plugin\/admin\/import-export\/download-content.php\"",
+                "\"file=\"",
+                "\"..\/\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/wp-content\/plugins\/cherry-plugin\/admin\/import-export\/download-content.php\"",
+                "\"file=\"",
+                "\"..\/\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - Auto rule is about another exploit",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2023-4966":{
+        "sota":[
+            [
+                "\"\/oauth\/idp\/.well-known\/openid-configuration\""
+            ],
+            [
+                "\"200\"",
+                "\"application\/json\"",
+                "\"|7b 22|issuer|22 3a 20 22|http\"",
+                "\"|22 2c 20 22|authorization_endpoint\""
+            ],
+            [
+                "\"\/oauth\/rp\/.well-known\/openid-configuration\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"3.238.254.253\/\/443|3A|443\/oauth\/idp\/.well-known\/openid-configuration\""
+            ],
+            [
+                "\"GET\"",
+                "\"3.238.254.253\/\/443|3A|443\/oauth\/idp\/.well-known\/openid-configuration\""
+            ],
+            [
+                "\"GET\"",
+                "\"3.238.254.253\/\/443|3A|443\/oauth\/idp\/.well-known\/openid-configuration\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Only SOTA rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"Not all variable parts of the exploit were filtered out"
+    },
+    "CVE-2009-1151":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/scripts\/setup.php\"",
+                "\"token=\"",
+                "\"host\"",
+                "\"system|28 24 5F|\""
+            ],
+            [
+                "\"POST \"",
+                "\"\/scripts\/setup.php\"",
+                "\"|0D 0A 0D 0A|token=\"",
+                "\"host\"",
+                "\"phpinfo|25|28|25|29|25|3b\""
+            ],
+            [
+                "\"\/config\/config.inc.php\"",
+                "\"p=phpinfo()\""
+            ],
+            [
+                "\"\/config\/config.inc.php\"",
+                "\"c=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/scripts\/setup.php\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/scripts\/setup.php\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/scripts\/setup.php\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only Auto rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2023-20198":{
+        "sota":[
+            [
+                "\"|3c|head|3e 3c|title|3e|404|20|Not|20|Found|3c 2f|title|3e 3c 2f|head|3e|\"",
+                "\"|3c|center|3e 3c|h1|3e|404|20|Not|20|Found|3c 2f|h1|3e 3c 2f|center|3e|\"",
+                "\"|3c|hr|3e 3c|center|3e|nginx|3c 2f|center|3e|\""
+            ],
+            [
+                "\"|3c|head|3e 3c|title|3e|404|20|Not|20|Found|3c 2f|title|3e 3c 2f|head|3e|\"",
+                "\"|3c|center|3e 3c|h1|3e|404|20|Not|20|Found|3c 2f|h1|3e 3c 2f|center|3e|\"",
+                "\"|3c|hr|3e 3c|center|3e|nginx|3c 2f|center|3e|\""
+            ],
+            [
+                "\"|3c|head|3e 3c|title|3e|404|20|Not|20|Found|3c 2f|title|3e 3c 2f|head|3e|\"",
+                "\"|3c|center|3e 3c|h1|3e|404|20|Not|20|Found|3c 2f|h1|3e 3c 2f|center|3e|\"",
+                "\"|3c|hr|3e 3c|center|3e|openresty|3c 2f|center|3e|\""
+            ],
+            [
+                "\"|3c|head|3e 3c|title|3e|404|20|Not|20|Found|3c 2f|title|3e 3c 2f|head|3e|\"",
+                "\"|3c|center|3e 3c|h1|3e|404|20|Not|20|Found|3c 2f|h1|3e 3c 2f|center|3e|\"",
+                "\"|3c|hr|3e 3c|center|3e|openresty|3c 2f|center|3e|\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/|25|25\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/|25|25\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webui\/logoutconfirm.html?logon_hash=1\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webui\/logoutconfirm.html?logon_hash=1\""
+            ],
+            [
+                "\"POST\"",
+                "\"|25|25\"",
+                "\"|3c|SOAP|3a|Body|3e|\"",
+                "\"|3c|request correlator|3d 22|\""
+            ],
+            [
+                "\"POST\"",
+                "\"|25|25\"",
+                "\"|3c|SOAP|3a|Body|3e|\"",
+                "\"|3c|request correlator|3d 22|\""
+            ],
+            [
+                "\"POST\"",
+                "\"|2f|webui|2f|logoutconfirm|2e|html|3f|menu|3d|1\""
+            ],
+            [
+                "\"|0d 0a|Priv-Level|3a 20|15|0d 0a|\""
+            ],
+            [
+                "\"|0d 0a|Priv-Level|3a 20|15|0d 0a|\""
+            ],
+            [
+                "\"GET\"",
+                "\"Auth=cisco_tac_admin\""
+            ],
+            [
+                "\"GET\"",
+                "\"Auth=cisco_tac_admin\""
+            ],
+            [
+                "\"GET\"",
+                "\"Auth=cisco_support\""
+            ],
+            [
+                "\"POST\"",
+                "\"|3c 2f|wsse|3a|Username|3e 20 3c|wsse|3a|Password|3e|\"",
+                "\"|3c 2f|cmd|3e 20 3c 2f|execCLI|3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"|3c 2f|wsse|3a|Username|3e 20 3c|wsse|3a|Password|3e|\"",
+                "\"|3c 2f|cmd|3e 20 3c 2f|execCLI|3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"|3c 2f|wsse|3a|Username|3e 20 3c|wsse|3a|Password|3e|\"",
+                "\"|3c|config|2d|data|3e 20 3c|cli|2d|config|2d|data|2d|block|3e|\"",
+                "\"|3c 2f|configApply|3e|\""
+            ],
+            [
+                "\"POST\"",
+                "\"|3c 2f|wsse|3a|Username|3e 20 3c|wsse|3a|Password|3e|\"",
+                "\"|3c|config|2d|data|3e 20 3c|cli|2d|config|2d|data|2d|block|3e|\"",
+                "\"|3c 2f|configApply|3e|\""
+            ],
+            [
+                "\"GET\"",
+                "\"Auth=cisco_support\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"POST\"",
+                "\"\/webui_wsma_http\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webui_wsma_http\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/webui_wsma_http\""
+            ]
+        ],
+        "general_notes":"Auto rule only catches some out of many versions of an exploit",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Only SOTA rule uses behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2021-35464":{
+        "sota":[
+            [
+                "\"\/openam\/oauth2\/\"",
+                "\"\/ccversion\/Version\"",
+                "\"jato.pageSession=\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/openam\/oauth2\/..|3B|\/ccversion\/version\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/openam\/oauth2\/..|3B|\/ccversion\/version\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/openam\/oauth2\/..|3B|\/ccversion\/version\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Only SOTA rule uses a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Only SOTA rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Both rules are invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    },
+    "CVE-2017-9805":{
+        "sota":[
+            [
+                "\"java.lang.ProcessBuilder\"",
+                "\"<command\"",
+                "\"\/^[\\s>]\/Rs\""
+            ],
+            [
+                "\"java.lang.Runtime\"",
+                "\".exec\"",
+                "\"<command\"",
+                "\"\/^[\\s>]\/Rs\""
+            ],
+            [
+                "\"POST\"",
+                "\"eXNvc2VyaWFsL\""
+            ],
+            [
+                "\"POST\"",
+                "\"lzb3NlcmlhbC\""
+            ],
+            [
+                "\"POST\"",
+                "\"5c29zZXJpYWwv\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/struts2-rest-showcase\/orders\/3\"",
+                "\"|79 76 36 36 76|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/struts2-rest-showcase\/orders\/3\"",
+                "\"|72 2b 75 72|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/struts2-rest-showcase\/orders\/3\"",
+                "\"|4b 2f 72 71 2b|\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/struts2-rest-showcase\/orders\/3\"",
+                "\"java.lang.Runtime\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/struts2-rest-showcase\/orders\/3\"",
+                "\"java.lang.ProcessBuilder\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/struts2\"",
+                "\"|25 7b 28 23|\"",
+                "\"cmd.exe\"",
+                "\"@java.lang.System@getProperty(|27|os.name|27|)\""
+            ],
+            [
+                "\"struts-pwn\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/system\/configurationfile\"",
+                "\"auth=ywrtaw46mtek\""
+            ]
+        ],
+        "general_notes":"Incompareable rules - HTTP traffic was matched to multiple CVEs, and this was not the correct one.",
+        "mal_char_notes":"",
+        "succesful_mal_notes":"",
+        "benign_exc_notes":"",
+        "use_const_behaviour_notes":"",
+        "pos_of_cont_notes":"",
+        "summary_notes":""
+    },
+    "CVE-2024-23897":{
+        "sota":[
+            [
+                "\"POST\"",
+                "\"\/cli?remoting=\"",
+                "\"|00|\"",
+                "\"@\""
+            ]
+        ],
+        "auto":[
+            [
+                "\"GET\"",
+                "\"\/api\/json\"",
+                "\"tree=jobs[name,url]\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/json\"",
+                "\"tree=jobs[name,url]\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/json\"",
+                "\"tree=jobs[name,url]\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/json\"",
+                "\"depth=0\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/json\"",
+                "\"depth=0\""
+            ],
+            [
+                "\"GET\"",
+                "\"\/api\/json\"",
+                "\"depth=0\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cli\"",
+                "\"remoting=false\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cli\"",
+                "\"remoting=false\""
+            ],
+            [
+                "\"POST\"",
+                "\"\/cli\"",
+                "\"remoting=false\""
+            ]
+        ],
+        "general_notes":"Both rules are similar",
+        "mal_char_notes":"Both rules use a characteristic of malicious behaviour",
+        "succesful_mal_notes":"Neither rule triggers only on succesful malicious behaviour",
+        "benign_exc_notes":"Neither rule takes benign use into account",
+        "use_const_behaviour_notes":"Both rules use behaviour that is consistent across exploit attempts",
+        "pos_of_cont_notes":"Only Auto rule is invariant with respsect to positions of content",
+        "summary_notes":"The honeypot traffic provided insufficient information to create a good rule"
+    }
+}

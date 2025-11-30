@@ -1,0 +1,25 @@
+{
+    "not_of_interest": {
+        "string": [
+            "/filestreamingservice/files/",
+            "a9e1a600d8a15933c86dcad2284676cf",
+            "/core/vendor/",
+            "/explore/projects",
+            "/MFEwTzBNMEswSTAJBgUrDgMCGg",
+            "/libhtp::request_uri_not_seen"
+        ],
+        "regex": [
+            "debian.*pool",
+            "ubuntu.*pool",
+            "/./msdownload/update/others/",
+            "/(ubuntu|debian)/dists/.*?/main/"
+        ]
+    },
+    "recon": {
+        "regex": [
+            "^.{0,8}$",
+            "^[\\w/\\. \\-]+$",
+            "^[^?]*\\?[\\w]+$"
+        ]
+    }
+}

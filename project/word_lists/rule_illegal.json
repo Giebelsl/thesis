@@ -1,0 +1,42 @@
+{
+    "xss": [
+        "<",
+        ">",
+        "alert",
+        "javascript",
+        "cookie"
+    ],
+    "file_inclusion": [
+        "../",
+        "..\\",
+        "etc",
+        "passwd",
+        "windows",
+        "win.ini",
+        "wp-config",
+        "bin/sh",
+        "c:"
+    ],
+    "sql": [
+        "union",
+        "select",
+        "concat",
+        "md5"
+    ],
+    "relays": [
+        "http",
+        ".com",
+        "pingsafe",
+        "ftp",
+        "[[subdomain]]",
+        "echo"
+    ],
+
+    "unknown": [
+
+    ],
+    "later": [
+        "xss-protection:0",
+        ".cookie|abcdef|value"
+    ]
+}
